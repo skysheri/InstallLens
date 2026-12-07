@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>InstallLens — static installation review</title><link rel="stylesheet" href="src/style.css"></head>
+<body>
+<header><div class="brand"><img src="docs/logo.svg" alt="" width="40" height="40"><div><strong>InstallLens</strong><span>STATIC EFFECT REVIEW · V1.0</span></div></div><div class="pill"><i></i> Offline · read-only</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">BEFORE YOU RUN IT</div><h1>See what a script<br>might change.</h1><p>Review potential installation effects, inspect the evidence and trace possible download-to-execution chains. Nothing is executed.</p></div><div class="hero-mark" aria-hidden="true">⌁</div></section>
+<section class="workspace">
+<div class="panel input-panel"><div class="heading"><h2>01 <span>Input</span></h2><button id="sample" class="secondary">Load example</button></div>
+<label class="upload" for="file"><strong>Choose a local file</strong><span>PS1 · PSM1 · CMD · BAT · SH · Bash · EXE/MSI header only</span><input id="file" type="file" accept=".ps1,.psm1,.bat,.cmd,.sh,.bash,.exe,.msi"></label>
+<label for="language">Script language</label><select id="language"><option value="powershell">PowerShell</option><option value="cmd">Windows CMD</option><option value="shell">Shell</option></select>
+<label for="source">Paste or edit script</label><textarea id="source" rows="10" spellcheck="false" placeholder="# Paste a script for static review"></textarea>
+<div class="actions"><button id="analyze">Analyze script</button><button id="clear" class="secondary">Clear</button></div><p id="status" role="status" aria-live="polite">Choose a file or paste script text to begin.</p></div>
+<div class="panel report-panel"><div class="heading"><h2>02 <span>Effect overview</span></h2><button id="export" class="secondary" disabled>Export safe summary</button></div>
+<div class="metrics"><div><span>Findings</span><strong id="total">—</strong></div><div><span>High review</span><strong id="high">—</strong></div><div><span>Possible chains</span><strong id="chains">—</strong></div></div>
+<div id="categories" class="categories" aria-label="Effect categories"></div><p id="limits" class="notice">A static analysis is not a security verdict. Unrecognized commands and runtime behavior may be missed.</p>
+<div id="binary" hidden></div></div></section>
+<section class="panel"><div class="heading"><h2>03 <span>Possible effect chains</span></h2><span class="muted">Shared literal targets</span></div><div id="graph" class="graph"><p class="empty">Run an analysis to see potential relationships.</p></div></section>
+<section class="panel"><div class="heading"><h2>04 <span>Evidence explorer</span></h2><div class="filters"><label class="sr-only" for="filter">Category</label><select id="filter"><option value="">All categories</option></select><label class="sr-only" for="search">Search</label><input id="search" placeholder="Search findings" type="search"></div></div><div class="table-wrap"><table><thead><tr><th>Line</th><th>Effect</th><th>Review</th><th>Literal evidence (local only)</th></tr></thead><tbody id="findings"><tr><td colspan="4" class="empty">No analysis yet.</td></tr></tbody></table></div></section>
+<footer>Local processing · No telemetry · No network calls · Heuristic review only · MIT license</footer>
+</main><script src="src/analyzer.js"></script><script src="src/ui.js"></script></body></html>

@@ -1,0 +1,21 @@
+name: 'InstallLens Static Effect Review'
+description: 'Review potential installation script effects locally without executing the script.'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  script:
+    description: 'Relative repository path to a script'
+    required: true
+  fail-high:
+    description: 'Fail for high review findings or incomplete analysis'
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      env:
+        INSTALLLENS_SCRIPT: ${{ inputs.script }}
+        INSTALLLENS_FAIL_HIGH: ${{ inputs.fail-high }}
+        INSTALLLENS_ROOT: ${{ github.action_path }}
+      run: node "$INSTALLLENS_ROOT/src/action.js"

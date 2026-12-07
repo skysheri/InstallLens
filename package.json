@@ -1,0 +1,9 @@
+{
+  "name": "installlens-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline static effect map for installation scripts",
+  "license": "MIT",
+  "scripts": {"test":"node --test tests/analyzer.test.js","analyze":"node src/cli.js"},
+  "engines": {"node": ">=20"}
+}

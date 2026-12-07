@@ -1,0 +1,4 @@
+node_modules/
+*.log
+installlens-summary.json
+test-results/
